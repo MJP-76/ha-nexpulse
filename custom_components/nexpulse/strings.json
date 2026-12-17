@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Nexpulse",
+        "description": "Enter the URL of your nexpulse instance and an API key created under Settings > Access and API.",
+        "data": {
+          "url": "URL",
+          "api_key": "API key"
+        },
+        "data_description": {
+          "url": "Base URL of your nexpulse instance, for example http://192.168.1.50:8440",
+          "api_key": "A read key enables the sensors. A run key also enables the Start test button."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Nexpulse",
+        "description": "The API key was rejected. Enter a valid API key for this nexpulse instance.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to nexpulse. Check the URL and that the instance is reachable.",
+      "invalid_auth": "Invalid API key.",
+      "invalid_url": "Enter a valid http:// or https:// URL.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This nexpulse instance is already configured.",
+      "reauth_successful": "Reauthentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nexpulse options",
+        "data": {
+          "scan_interval": "Poll interval (seconds)",
+          "stats_range": "Statistics range",
+          "source": "Default test source",
+          "server_id": "Server ID (optional)"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll nexpulse. While a test is running it polls every 5 seconds.",
+          "stats_range": "Range used for the average and test count sensors.",
+          "source": "Source used by the Start test button.",
+          "server_id": "Optional server ID passed when starting a test. Leave empty to let nexpulse choose."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_download": {
+        "name": "Latest download"
+      },
+      "latest_upload": {
+        "name": "Latest upload"
+      },
+      "latest_ping": {
+        "name": "Latest ping"
+      },
+      "latest_jitter": {
+        "name": "Latest jitter"
+      },
+      "latest_ping_low": {
+        "name": "Latest ping low"
+      },
+      "latest_ping_high": {
+        "name": "Latest ping high"
+      },
+      "latest_packet_loss": {
+        "name": "Latest packet loss"
+      },
+      "latest_loaded_down": {
+        "name": "Latest loaded down"
+      },
+      "latest_loaded_up": {
+        "name": "Latest loaded up"
+      },
+      "latest_timestamp": {
+        "name": "Last test"
+      },
+      "latest_result": {
+        "name": "Latest result"
+      },
+      "stats_download_avg": {
+        "name": "Average download"
+      },
+      "stats_upload_avg": {
+        "name": "Average upload"
+      },
+      "stats_ping_avg": {
+        "name": "Average ping"
+      },
+      "stats_jitter_avg": {
+        "name": "Average jitter"
+      },
+      "stats_tests": {
+        "name": "Tests"
+      }
+    },
+    "binary_sensor": {
+      "test_running": {
+        "name": "Test running"
+      }
+    },
+    "button": {
+      "start_test": {
+        "name": "Start test"
+      }
+    }
+  }
+}

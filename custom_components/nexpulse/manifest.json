@@ -1,0 +1,13 @@
+{
+  "domain": "nexpulse",
+  "name": "Nexpulse",
+  "codeowners": ["@MJP-76"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/MJP-76/ha-nexpulse",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/MJP-76/ha-nexpulse/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
