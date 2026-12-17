@@ -60,13 +60,13 @@ Entity IDs use the device name `Nexpulse`, for example `sensor.nexpulse_latest_d
 | `sensor.nexpulse_latest_packet_loss` | % | Packet loss, where the source measures it |
 | `sensor.nexpulse_latest_loaded_down` | ms | Download latency under load |
 | `sensor.nexpulse_latest_loaded_up` | ms | Upload latency under load |
-| `sensor.nexpulse_latest_timestamp` | timestamp | When the latest test finished |
+| `sensor.nexpulse_last_test` | timestamp | When the latest test finished |
 | `sensor.nexpulse_latest_result` | | Status of the latest result, with source, server, ISP, below-plan and more as attributes |
-| `sensor.nexpulse_stats_download_avg` | Mbit/s | Average download over the configured range |
-| `sensor.nexpulse_stats_upload_avg` | Mbit/s | Average upload over the configured range |
-| `sensor.nexpulse_stats_ping_avg` | ms | Average ping over the configured range |
-| `sensor.nexpulse_stats_jitter_avg` | ms | Average jitter over the configured range |
-| `sensor.nexpulse_stats_tests` | | Number of tests in the configured range, with ok/failed/below-plan attributes |
+| `sensor.nexpulse_average_download` | Mbit/s | Average download over the configured range |
+| `sensor.nexpulse_average_upload` | Mbit/s | Average upload over the configured range |
+| `sensor.nexpulse_average_ping` | ms | Average ping over the configured range |
+| `sensor.nexpulse_average_jitter` | ms | Average jitter over the configured range |
+| `sensor.nexpulse_tests` | | Number of tests in the configured range, with ok/failed/below-plan attributes |
 | `binary_sensor.nexpulse_test_running` | | On while a test is running, with live progress attributes |
 | `button.nexpulse_start_test` | | Starts a test (only with a run-scoped API key) |
 
@@ -79,7 +79,7 @@ automation:
   - alias: Nexpulse below plan alert
     triggers:
       - trigger: state
-        entity_id: sensor.nexpulse_latest_timestamp
+        entity_id: sensor.nexpulse_last_test
     conditions:
       - condition: template
         value_template: "{{ state_attr('sensor.nexpulse_latest_result', 'below_plan') }}"

@@ -69,7 +69,7 @@ async def test_setup_creates_entities(hass: HomeAssistant) -> None:
     assert hass.states.get("sensor.nexpulse_latest_packet_loss").state == "unknown"
     assert hass.states.get("sensor.nexpulse_latest_loaded_down").state == "35.0"
     assert (
-        hass.states.get("sensor.nexpulse_latest_timestamp").state
+        hass.states.get("sensor.nexpulse_last_test").state
         == "2026-12-17T10:00:20+00:00"
     )
 
@@ -80,14 +80,14 @@ async def test_setup_creates_entities(hass: HomeAssistant) -> None:
     assert result.attributes["below_plan"] is False
     assert result.attributes["source"] == "cloudflare"
 
-    avg = hass.states.get("sensor.nexpulse_stats_download_avg")
+    avg = hass.states.get("sensor.nexpulse_average_download")
     assert avg.state == "480.0"
     assert avg.attributes["range"] == "7d"
     assert avg.attributes["min"] == 400.0
     assert avg.attributes["max"] == 550.0
     assert avg.attributes["median"] == 490.0
 
-    tests = hass.states.get("sensor.nexpulse_stats_tests")
+    tests = hass.states.get("sensor.nexpulse_tests")
     assert tests.state == "10"
     assert tests.attributes["ok"] == 9
     assert tests.attributes["failed"] == 1
